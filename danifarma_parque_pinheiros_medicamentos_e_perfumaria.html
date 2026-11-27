@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DANIFARMA Parque Pinheiros — Medicamentos e Perfumaria</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tipografia de Alta Legibilidade -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandPrimary: 'var(--brand-primary)',
+            brandPrimaryDark: 'var(--brand-primary-dark)',
+            brandSecondary: 'var(--brand-secondary)',
+            brandSoft: 'var(--brand-soft)',
+            brandBg: 'var(--bg-page)',
+            brandSurface: 'var(--bg-surface)',
+            brandInk: 'var(--text-ink)',
+            brandMuted: 'var(--text-muted)',
+            brandBorder: 'var(--border-subtle)'
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Atkinson Hyperlegible"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* =========================================================================
+       1. PALETA CENTRALIZADA EM :root
+       ========================================================================= */
+    :root {
+      /* Cor primária da marca: botões de ação, cabeçalhos, seleções ativas, rótulos e boxes internos */
+      --brand-primary: #D91E2A;
+      /* Variação escura da cor primária para estados hover e contraste */
+      --brand-primary-dark: #9E111B;
+      /* Cor secundária/apoio: destaques sutis, ícones e acentos visuais */
+      --brand-secondary: #C42026;
+      /* Fundo suave derivado da marca para tags, badges e boxes informativos */
+      --brand-soft: #FDF2F3;
+
+      /* Fundos e superfícies principais */
+      --bg-page: #F9FAFB;
+      --bg-surface: #FFFFFF;
+
+      /* Texto de alto contraste e texto secundário */
+      --text-ink: #111827;
+      --text-muted: #4B5563;
+
+      /* Bordas suaves e superfícies translúcidas (Glassmorfismo) */
+      --border-subtle: rgba(217, 30, 42, 0.14);
+      --glass-header-bg: rgba(255, 255, 255, 0.72);
+      --glass-header-border: rgba(217, 30, 42, 0.14);
+      --glass-card-bg: rgba(255, 255, 255, 0.83);
+      --glass-hero-panel-bg: rgba(255, 255, 255, 0.86);
+
+      /* Cor oficial do botão flutuante do WhatsApp */
+      --whatsapp-green: #25D366;
+      --whatsapp-green-dark: #1EBE5D;
+    }
+
+    /* =========================================================================
+       2. TIPOGRAFIA BASE RESPONSIVA (MOBILE-FIRST)
+       16px celular | 17px tablet (>=640px) | 18px PC (>=1024px)
+       ========================================================================= */
+    html {
+      font-size: 16px;
+    }
+    @media (min-width: 640px) {
+      html {
+        font-size: 17px;
+      }
+    }
+    @media (min-width: 1024px) {
+      html {
+        font-size: 18px;
+      }
+    }
+
+    /* overflow-x: clip impede rolagem horizontal no celular sem quebrar position: sticky */
+    body {
+      overflow-x: clip;
+      background-color: var(--bg-page);
+      color: var(--text-ink);
+      font-family: 'Atkinson Hyperlegible', sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Alvos de toque confortáveis (>= 52px) */
+    button,
+    input,
+    textarea,
+    select,
+    a.touch-btn {
+      min-height: 52px;
+    }
+
+    /* =========================================================================
+       3. GLASSMORFISMO E ESTÉTICA ORGÂNICA
+       ========================================================================= */
+    .glass-header {
+      background: var(--glass-header-bg);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border-bottom: 1px solid var(--glass-header-border);
+      box-shadow: 0 8px 28px -12px rgba(17, 24, 39, 0.12);
+    }
+
+    .glass-conversion-card {
+      background: var(--glass-card-bg);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow:
+        0 24px 55px -16px rgba(17, 24, 39, 0.24),
+        0 6px 20px -4px rgba(217, 30, 42, 0.14);
+    }
+
+    .glass-hero-panel {
+      background: var(--glass-hero-panel-bg);
+      backdrop-filter: blur(16px) saturate(150%);
+      -webkit-backdrop-filter: blur(16px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 20px 45px -15px rgba(17, 24, 39, 0.18);
+    }
+
+    /* Hero com imagem em alta resolução (16:9) SEM sobreposição de cor por cima da foto */
+    .hero-bg-photo {
+      background-image: url('./hero-danifarma.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .pro-card-sm {
+      box-shadow: 0 10px 28px -10px rgba(17, 24, 39, 0.08);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .pro-card-sm:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 34px -12px rgba(217, 30, 42, 0.16);
+    }
+
+    .mode-active {
+      background-color: var(--brand-primary) !important;
+      color: #FFFFFF !important;
+      border-color: var(--brand-primary) !important;
+      box-shadow: 0 8px 18px -6px rgba(217, 30, 42, 0.42);
+    }
+
+    .service-card-active {
+      border-color: var(--brand-primary) !important;
+      box-shadow: 0 0 0 2px rgba(217, 30, 42, 0.18), 0 16px 34px -12px rgba(217, 30, 42, 0.22) !important;
+    }
+
+    /* =========================================================================
+       4. MARQUEE INFINITO HORIZONTAL (SEM BORDAS, PAUSA NO HOVER)
+       ========================================================================= */
+    .marquee-wrapper {
+      background-color: var(--brand-primary);
+      overflow: hidden;
+      position: relative;
+      border: none;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: dani-marquee 32s linear infinite;
+    }
+
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes dani-marquee {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* Botão flutuante oficial do WhatsApp */
+    .wa-floating-btn {
+      background-color: var(--whatsapp-green);
+      box-shadow: 0 12px 28px -6px rgba(37, 211, 102, 0.55);
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .wa-floating-btn:hover {
+      background-color: var(--whatsapp-green-dark);
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 16px 34px -6px rgba(37, 211, 102, 0.65);
+    }
+  </style>
+</head>
+<body class="selection:bg-brandPrimary selection:text-white pb-24 md:pb-0">
+
+  <!-- =========================================================================
+       FAIXA SUPERIOR INSTITUCIONAL
+       ========================================================================= -->
+  <div class="bg-brandPrimary text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-center text-xs sm:text-sm font-sans font-bold text-center">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-white animate-pulse shrink-0"></span>
+        <span>PARQUE PINHEIROS • DENTRO DO SUPERMERCADO KAÇULA</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       CABEÇALHO FIXO (STICKY) COM GLASSMORFISMO SUAVE E GRID MOBILE
+       ========================================================================= -->
+  <header class="sticky top-0 z-40 glass-header">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+      
+      <!-- Identidade Visual DANIFARMA (fiel à fachada oficial, sem fundo) -->
+      <a href="#" class="flex items-center gap-3 sm:gap-3.5 group shrink-0">
+        <!-- Cruz Entrelaçada Multitons Oficial em SVG (alinhada e fiel à foto, sem fundo) -->
+        <svg class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- 1. Peça Superior (Pêssego #F5A678) -->
+          <path d="M27 28 C27 14 31 6 41 6 H66 C71 6 74 9 74 14 V19 C74 22 72 23 69 23 H51 C44 23 42 26 41 31 C36 31 30 30 27 28 Z" fill="#F5A678"/>
+          <!-- 2. Peça Esquerda Superior (Vermelho Vivo #E63B34) -->
+          <path d="M5 42 C5 33 10 29 19 29 H36 C40 29 42 28 44 25 C45 31 45 38 41 42 C38 44 33 44 27 44 C21 44 19 47 19 52 C12 52 7 49 5 42 Z" fill="#E63B34"/>
+          <!-- 3. Peça Esquerda Inferior (Carmesim #C72C3B) -->
+          <path d="M5 44 C8 50 13 53 20 53 C20 56 22 57 27 57 H34 C39 57 42 59 42 64 C42 68 41 72 39 74 C36 70 32 69 25 69 H12 C7 69 5 66 5 61 V44 Z" fill="#C72C3B"/>
+          <!-- 4. Peça Direita Superior (Rosa Suave #F69BB4) -->
+          <path d="M56 26 C58 29 61 30 66 30 H82 C91 30 95 34 95 43 V56 C92 50 87 46 80 46 H65 C58 46 54 43 54 36 C54 31 55 28 56 26 Z" fill="#F69BB4"/>
+          <!-- 5. Peça Direita Inferior (Vinho/Bordô #8F1D32) -->
+          <path d="M95 58 C95 67 90 71 81 71 H64 C59 71 56 72 53 75 C52 69 52 62 56 58 C59 56 64 56 70 56 C76 56 78 53 78 48 C85 48 92 51 95 58 Z" fill="#8F1D32"/>
+          <!-- 6. Peça Inferior (Vermelho Carmesim #CC2A36) -->
+          <path d="M70 72 C70 86 66 94 56 94 H31 C26 94 23 91 23 86 V81 C23 78 25 77 28 77 H46 C53 77 55 74 56 69 C61 69 67 70 70 72 Z" fill="#CC2A36"/>
+        </svg>
+
+        <div class="leading-none">
+          <div class="font-display text-2xl sm:text-[28px] tracking-wide leading-none flex items-baseline">
+            <span class="font-extrabold text-[#E02B26]">DANI</span><span class="font-semibold text-[#F18BA5]">FARMA</span>
+          </div>
+          <div class="h-[2px] w-full bg-[#9CA3AF] my-1 rounded-full"></div>
+          <span class="font-display text-[8.5px] sm:text-[10px] font-extrabold uppercase tracking-[0.22em] text-[#E02B26] block leading-none">
+            MEDICAMENTOS E PERFUMARIA
+          </span>
+        </div>
+      </a>
+
+      <!-- Navegação Responsiva:
+           Celular: botão principal largura total acima + 2 secundários lado a lado abaixo
+           Tablet/PC (>=640px): alinhado em 1 única linha -->
+      <nav aria-label="Navegação principal" class="grid grid-cols-2 sm:flex sm:flex-row sm:items-center gap-2 sm:gap-2.5 w-full md:w-auto">
+        <a
+          href="#balcao-pedido"
+          class="touch-btn col-span-2 sm:col-span-1 rounded-full bg-brandPrimary hover:bg-brandPrimaryDark text-white font-display font-bold uppercase tracking-wider text-xs px-5 py-2.5 flex items-center justify-center text-center whitespace-nowrap shadow-sm transition-all"
+        >
+          Pedir Agora
+        </a>
+        <a
+          href="#departamentos"
+          class="touch-btn rounded-full bg-brandPrimary hover:bg-brandPrimaryDark text-white font-display font-bold uppercase tracking-wider text-[11px] sm:text-xs px-4 py-2.5 flex items-center justify-center text-center whitespace-nowrap shadow-sm transition-all"
+        >
+          Serviços
+        </a>
+        <a
+          href="#localizacao"
+          class="touch-btn rounded-full bg-brandPrimary hover:bg-brandPrimaryDark text-white font-display font-bold uppercase tracking-wider text-[11px] sm:text-xs px-4 py-2.5 flex items-center justify-center text-center whitespace-nowrap shadow-sm transition-all"
+        >
+          Localização
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       SEÇÃO HERO COM FOTO 16:9 SEM SOBREPOSIÇÃO DE COR + BALCÃO GLASSMORFISMO
+       ========================================================================= -->
+  <section class="hero-bg-photo relative">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      
+      <!-- Coluna Esquerda: Painel de Leitura Limpo sobre a Foto -->
+      <div class="lg:col-span-6 glass-hero-panel rounded-[28px] sm:rounded-[34px] p-6 sm:p-8">
+        <div class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.14em] bg-brandSoft border border-brandBorder text-brandPrimary px-4 py-1.5 rounded-full mb-5">
+          <span>📍 DENTRO DO SUPERMERCADO KAÇULA</span>
+        </div>
+
+        <h1 class="font-display font-extrabold text-2xl sm:text-4xl lg:text-[40px] leading-[1.15] tracking-tight text-brandInk mb-4">
+          Medicamentos e perfumaria com atendimento rápido no <span class="text-brandPrimary">Parque Pinheiros</span>.
+        </h1>
+
+        <p class="text-base sm:text-lg text-brandMuted leading-relaxed mb-6">
+          Consulte disponibilidade e valores diretamente pelo nosso WhatsApp, peça com entrega rápida ou retire com total praticidade dentro do Supermercado Kaçula.
+        </p>
+
+        <!-- Cartão de Localização & Contato -->
+        <div class="bg-brandSurface/95 rounded-2xl border-l-4 border-l-brandPrimary border border-brandBorder p-4 sm:p-5 mb-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="font-mono text-xs font-bold uppercase tracking-wider text-brandPrimary block mb-1">
+                ENDEREÇO & CONTATO DIRETO
+              </span>
+              <p class="font-display font-bold text-base sm:text-lg text-brandInk leading-snug">
+                Dentro do Supermercado Kaçula
+              </p>
+              <p class="text-sm sm:text-base text-brandMuted mt-0.5">
+                Rua José Milani, 244 — Parque Pinheiros
+              </p>
+            </div>
+            <div class="shrink-0">
+              <span class="font-mono text-xs text-brandMuted uppercase block">WHATSAPP</span>
+              <a href="https://wa.me/5511941812111" target="_blank" rel="noopener noreferrer" class="font-display font-extrabold text-lg sm:text-xl text-brandPrimary hover:underline whitespace-nowrap">
+                (11) 94181-2111
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-center">
+          <a
+            href="#departamentos"
+            class="touch-btn rounded-full bg-brandPrimary hover:bg-brandPrimaryDark text-white font-display font-bold uppercase tracking-wider text-xs sm:text-sm px-8 py-3.5 flex items-center justify-center text-center shadow-md transition-all"
+          >
+            Ver Serviços ↓
+          </a>
+        </div>
+      </div>
+
+      <!-- Coluna Direita: Card Principal de Conversão com Glassmorfismo Orgânico -->
+      <div id="balcao-pedido" class="lg:col-span-6 glass-conversion-card rounded-[28px] sm:rounded-[38px] p-3 sm:p-4">
+        
+        <!-- Cabeçalho Interno Flutuante Arredondado (sem bordas ou sobras brancas no topo) -->
+        <div class="bg-brandPrimary text-white rounded-[28px] px-5 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-3 shadow-md">
+          <div>
+            <span class="font-mono text-[11px] sm:text-xs uppercase tracking-widest text-white/85 block">
+              BALCÃO DIGITAL • DANIFARMA
+            </span>
+            <h2 class="font-display font-bold text-lg sm:text-xl text-white mt-0.5 leading-snug">
+              Solicite seu orçamento ou pedido
+            </h2>
+          </div>
+          <span class="font-mono text-xs font-bold bg-white text-brandPrimary px-3.5 py-1.5 rounded-full shrink-0">
+            RÁPIDO
+          </span>
+        </div>
+
+        <!-- Corpo do Card -->
+        <div class="px-2 sm:px-3 pt-5 pb-2 space-y-4">
+
+          <!-- Resumo ao Vivo do Serviço Selecionado -->
+          <div class="rounded-2xl bg-brandSoft border border-brandBorder p-3.5 sm:p-4">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-brandPrimary">
+                RESUMO AO VIVO DO ATENDIMENTO
+              </span>
+              <span id="live-service-badge" class="font-mono text-[11px] font-bold bg-brandPrimary text-white px-2.5 py-0.5 rounded-full">
+                Atendimento Geral
+              </span>
+            </div>
+            <p id="live-summary-text" class="text-sm text-brandInk leading-snug">
+              Modalidade: <strong>Entrega Delivery</strong> • Selecione um serviço ou descreva seu pedido abaixo.
+            </p>
+          </div>
+
+          <!-- Passo 1: Modalidade -->
+          <div>
+            <label class="block font-sans font-bold text-sm sm:text-base text-brandInk mb-2">
+              1. Como prefere ser atendido?
+            </label>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" data-mode="Entrega Delivery" class="mode-pill mode-active rounded-2xl border border-brandBorder bg-brandSurface text-brandInk font-sans font-bold text-sm sm:text-base px-3 py-3 text-center transition cursor-pointer">
+                Entrega Delivery
+              </button>
+              <button type="button" data-mode="Retirar na Loja (Supermercado Kaçula)" class="mode-pill rounded-2xl border border-brandBorder bg-brandSurface hover:border-brandPrimary text-brandInk font-sans font-bold text-sm sm:text-base px-3 py-3 text-center transition cursor-pointer">
+                Retirar na Loja
+              </button>
+            </div>
+          </div>
+
+          <!-- Passo 2: Itens / Solicitação -->
+          <div>
+            <label for="order-items" class="block font-sans font-bold text-sm sm:text-base text-brandInk mb-1.5">
+              2. O que você procura? <span class="font-normal text-brandMuted">(Medicamentos ou perfumaria)</span>
+            </label>
+            <textarea
+              id="order-items"
+              rows="2"
+              placeholder="Digite o nome do medicamento ou item de perfumaria que você procura..."
+              class="w-full rounded-2xl border border-brandBorder bg-brandSurface/90 focus:bg-white focus:border-brandPrimary text-brandInk text-sm sm:text-base px-4 py-3 focus:outline-none transition"
+            ></textarea>
+          </div>
+
+          <!-- Aviso de Pagamento -->
+          <div class="rounded-2xl bg-brandSurface/80 border border-brandBorder px-4 py-3 flex items-center justify-between gap-3">
+            <div>
+              <span class="font-mono text-[11px] font-bold uppercase text-brandPrimary block">
+                PAGAMENTO FACILITADO
+              </span>
+              <p class="font-sans font-bold text-xs sm:text-sm text-brandInk">
+                Pix, Cartões de Crédito/Débito e Dinheiro.
+              </p>
+            </div>
+          </div>
+
+          <!-- Botão Principal em Formato Pílula (rounded-full) -->
+          <button
+            id="btn-send-order"
+            type="button"
+            class="w-full rounded-full bg-brandPrimary hover:bg-brandPrimaryDark text-white font-display font-bold uppercase tracking-wider text-sm sm:text-base py-4 px-6 shadow-lg flex items-center justify-center gap-2.5 transition-all cursor-pointer"
+          >
+            <span>Enviar Pedido no WhatsApp</span>
+            <span aria-hidden="true">→</span>
+          </button>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       FAIXA CONTÍNUA (MARQUEE INFINITO SEM BORDAS, PAUSA NO HOVER, CLICÁVEL)
+       ========================================================================= -->
+  <div class="marquee-wrapper" aria-label="Serviços rápidos DANIFARMA">
+    <div id="marquee-track" class="marquee-track py-3.5 items-center">
+      <!-- Preenchido via JavaScript em duplicata para loop contínuo perfeito -->
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       DEPARTAMENTOS & SERVIÇOS DANIFARMA
+       ========================================================================= -->
+  <section id="departamentos" class="bg-brandBg py-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-9">
+        <span class="font-mono text-xs uppercase tracking-[0.2em] text-brandPrimary font-bold block mb-2">
+          DEPARTAMENTOS DANIFARMA
+        </span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-brandInk leading-tight">
+          Medicamentos e perfumaria completa para toda a família
+        </h2>
+        <p class="text-base sm:text-lg text-brandMuted mt-2">
+          Clique em qualquer serviço abaixo ou na faixa acima para atualizar o resumo ao vivo com a mensagem pronta para o WhatsApp.
+        </p>
+      </div>
+
+      <div id="categories-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Renderizado via JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       DIFERENCIAIS DA LOJA
+       ========================================================================= -->
+  <section class="bg-brandSurface border-t border-b border-brandBorder py-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-10">
+        <span class="font-mono text-xs uppercase tracking-[0.2em] text-brandPrimary font-bold block mb-2">
+          COMPROMISSO COM SUA SAÚDE
+        </span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-brandInk leading-tight">
+          Comodidade, confiança e atendimento próximo no Parque Pinheiros
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-brandSurface rounded-[24px] border border-brandBorder p-6 pro-card-sm">
+          <span class="inline-block font-mono text-xs font-bold text-brandPrimary bg-brandSoft px-3 py-1 rounded-full mb-3">01 / LOCALIZAÇÃO</span>
+          <h3 class="font-display text-lg sm:text-xl font-bold text-brandInk mb-2">Dentro do Kaçula</h3>
+          <p class="text-sm sm:text-base text-brandMuted">
+            Faça suas compras do dia e resolva tudo na farmácia em um só lugar, com segurança e praticidade.
+          </p>
+        </div>
+
+        <div class="bg-brandSurface rounded-[24px] border border-brandBorder p-6 pro-card-sm">
+          <span class="inline-block font-mono text-xs font-bold text-brandPrimary bg-brandSoft px-3 py-1 rounded-full mb-3">02 / ORIENTAÇÃO</span>
+          <h3 class="font-display text-lg sm:text-xl font-bold text-brandInk mb-2">Atenção farmacêutica</h3>
+          <p class="text-sm sm:text-base text-brandMuted">
+            Atendimento atencioso para esclarecer dúvidas sobre medicamentos, genéricos e posologia.
+          </p>
+        </div>
+
+        <div class="bg-brandSurface rounded-[24px] border border-brandBorder p-6 pro-card-sm">
+          <span class="inline-block font-mono text-xs font-bold text-brandPrimary bg-brandSoft px-3 py-1 rounded-full mb-3">03 / VARIEDADE</span>
+          <h3 class="font-display text-lg sm:text-xl font-bold text-brandInk mb-2">Linha completa</h3>
+          <p class="text-sm sm:text-base text-brandMuted">
+            Medicamentos de referência, genéricos, linha infantil, dermocosméticos e perfumaria.
+          </p>
+        </div>
+
+        <div class="bg-brandSurface rounded-[24px] border border-brandBorder p-6 pro-card-sm">
+          <span class="inline-block font-mono text-xs font-bold text-brandPrimary bg-brandSoft px-3 py-1 rounded-full mb-3">04 / AGILIDADE</span>
+          <h3 class="font-display text-lg sm:text-xl font-bold text-brandInk mb-2">Atendimento via WhatsApp</h3>
+          <p class="text-sm sm:text-base text-brandMuted">
+            Consulte disponibilidade e envie receitas pelo celular antes mesmo de sair de casa.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       LOCALIZAÇÃO OFICIAL & RODAPÉ
+       ========================================================================= -->
+  <footer id="localizacao" class="bg-brandBg py-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="bg-brandSurface rounded-[28px] border border-brandBorder p-6 sm:p-9 pro-card-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        
+        <div class="lg:col-span-5 space-y-2">
+          <span class="font-mono text-xs uppercase tracking-widest text-brandPrimary font-bold block">
+            ONDE ESTAMOS
+          </span>
+          <div class="inline-flex items-center gap-3">
+            <svg class="w-11 h-11 shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M27 28 C27 14 31 6 41 6 H66 C71 6 74 9 74 14 V19 C74 22 72 23 69 23 H51 C44 23 42 26 41 31 C36 31 30 30 27 28 Z" fill="#F5A678"/>
+              <path d="M5 42 C5 33 10 29 19 29 H36 C40 29 42 28 44 25 C45 31 45 38 41 42 C38 44 33 44 27 44 C21 44 19 47 19 52 C12 52 7 49 5 42 Z" fill="#E63B34"/>
+              <path d="M5 44 C8 50 13 53 20 53 C20 56 22 57 27 57 H34 C39 57 42 59 42 64 C42 68 41 72 39 74 C36 70 32 69 25 69 H12 C7 69 5 66 5 61 V44 Z" fill="#C72C3B"/>
+              <path d="M56 26 C58 29 61 30 66 30 H82 C91 30 95 34 95 43 V56 C92 50 87 46 80 46 H65 C58 46 54 43 54 36 C54 31 55 28 56 26 Z" fill="#F69BB4"/>
+              <path d="M95 58 C95 67 90 71 81 71 H64 C59 71 56 72 53 75 C52 69 52 62 56 58 C59 56 64 56 70 56 C76 56 78 53 78 48 C85 48 92 51 95 58 Z" fill="#8F1D32"/>
+              <path d="M70 72 C70 86 66 94 56 94 H31 C26 94 23 91 23 86 V81 C23 78 25 77 28 77 H46 C53 77 55 74 56 69 C61 69 67 70 70 72 Z" fill="#CC2A36"/>
+            </svg>
+            <div class="leading-none">
+              <div class="font-display text-2xl tracking-wide leading-none flex items-baseline">
+                <span class="font-extrabold text-[#E02B26]">DANI</span><span class="font-semibold text-[#F18BA5]">FARMA</span>
+              </div>
+              <div class="h-[2px] w-full bg-[#9CA3AF] my-1 rounded-full"></div>
+              <span class="font-display text-[9px] font-extrabold uppercase tracking-[0.2em] text-[#E02B26] block leading-none">
+                MEDICAMENTOS E PERFUMARIA
+              </span>
+            </div>
+          </div>
+          <p class="text-lg text-brandInk font-bold pt-1">
+            Dentro do Supermercado Kaçula
+          </p>
+          <p class="text-base text-brandMuted">
+            Rua José Milani, 244 — Parque Pinheiros
+          </p>
+        </div>
+
+        <div class="lg:col-span-4 space-y-2">
+          <span class="font-mono text-xs uppercase tracking-widest text-brandPrimary font-bold block">
+            HORÁRIO DE ATENDIMENTO
+          </span>
+          <ul class="font-sans text-base text-brandInk space-y-1">
+            <li><strong>Segunda a Sábado:</strong> 08h00 às 21h00</li>
+            <li><strong>Domingos e Feriados:</strong> 08h00 às 18h00</li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3 flex flex-col gap-3">
+          <a
+            id="footer-wa-btn"
+            href="https://wa.me/5511941812111"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="touch-btn bg-brandPrimary hover:bg-brandPrimaryDark text-white font-display font-bold text-sm sm:text-base px-5 py-3.5 rounded-full text-center flex items-center justify-center shadow-sm transition"
+          >
+            WhatsApp (11) 94181-2111
+          </a>
+          <a
+            href="https://maps.app.goo.gl/DS1wGaHysdR4TkGs7"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="touch-btn border-2 border-brandPrimary text-brandPrimary hover:bg-brandSoft font-display font-bold text-sm sm:text-base px-5 py-3.5 rounded-full text-center flex items-center justify-center transition"
+          >
+            Ver no Google Maps ↗
+          </a>
+        </div>
+
+      </div>
+
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-xs text-brandMuted text-center sm:text-left">
+        <span>DANIFARMA PARQUE PINHEIROS • MEDICAMENTOS E PERFUMARIA</span>
+        <span>RUA JOSÉ MILANI, 244 • SUPERMERCADO KAÇULA</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       BOTÃO FLUTUANTE OFICIAL DO WHATSAPP (ACIMA DA BARRA FIXA NO CELULAR)
+       ========================================================================= -->
+  <a
+    id="floating-whatsapp-btn"
+    href="https://wa.me/5511941812111?text=Ol%C3%A1%2C%20DANIFARMA%20Parque%20Pinheiros!%20Gostaria%20de%20atendimento."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Falar no WhatsApp oficial DANIFARMA"
+    class="wa-floating-btn fixed right-4 sm:right-6 bottom-24 md:bottom-6 z-50 w-14 h-14 rounded-full text-white flex items-center justify-center"
+  >
+    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.86 11.86 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.87 9.87 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.46-4.44 9.88-9.89 9.88Zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
+    </svg>
+  </a>
+
+  <!-- =========================================================================
+       BARRA FIXA INFERIOR EXCLUSIVA PARA CELULAR (md:hidden)
+       ========================================================================= -->
+  <div class="fixed bottom-0 inset-x-0 z-40 md:hidden glass-header border-t border-brandBorder px-4 py-2.5">
+    <a href="#balcao-pedido" class="touch-btn w-full rounded-full bg-brandPrimary hover:bg-brandPrimaryDark text-white font-display font-bold uppercase tracking-wide text-sm py-3 px-4 flex items-center justify-center gap-2 shadow-md">
+      <span>Fazer Pedido / WhatsApp</span>
+      <span aria-hidden="true">↑</span>
+    </a>
+  </div>
+
+  <!-- =========================================================================
+       LÓGICA INTERATIVA DA PÁGINA
+       ========================================================================= -->
+  <script>
+    const DANIFARMA_CONFIG = {
+      storeName: "DANIFARMA Parque Pinheiros",
+      whatsappNumber: "5511941812111", // (11) 94181-2111
+      displayPhone: "(11) 94181-2111",
+      categories: [
+        {
+          id: "medicamentos",
+          tag: "MEDICAMENTOS",
+          title: "Referência & Genéricos",
+          desc: "Medicamentos de uso contínuo, analgésicos, antitérmicos, antibióticos e linha completa de genéricos.",
+          presetText: "Preciso consultar disponibilidade e valor de medicamentos (referência ou genérico).",
+          whatsappIntro: "Olá, *DANIFARMA Parque Pinheiros*! Gostaria de consultar *Medicamentos (Referência & Genéricos)*:"
+        },
+        {
+          id: "higiene",
+          tag: "HIGIENE DIÁRIA",
+          title: "Higiene & Cuidados Pessoais",
+          desc: "Cuidados bucais, desodorantes, sabonetes, absorventes e itens essenciais para o seu dia a dia.",
+          presetText: "Procuro itens de higiene pessoal e cuidados diários.",
+          whatsappIntro: "Olá, *DANIFARMA Parque Pinheiros*! Gostaria de consultar itens de *Higiene & Cuidados Pessoais*:"
+        },
+        {
+          id: "perfumaria",
+          tag: "PERFUMARIA",
+          title: "Dermocosméticos & Beleza",
+          desc: "Protetores solares, hidratantes faciais e corporais, cuidados capilares e linha de higiene pessoal.",
+          presetText: "Procuro itens de perfumaria, protetor solar ou dermocosméticos.",
+          whatsappIntro: "Olá, *DANIFARMA Parque Pinheiros*! Procuro produtos de *Perfumaria & Dermocosméticos*:"
+        },
+        {
+          id: "infantil",
+          tag: "INFANTIL",
+          title: "Fraldas & Cuidados Bebê",
+          desc: "Fraldas descartáveis, lenços umedecidos, pomadas preventivas, leites e fórmulas infantis.",
+          presetText: "Gostaria de consultar preços de fraldas, pomadas ou produtos infantis.",
+          whatsappIntro: "Olá, *DANIFARMA Parque Pinheiros*! Gostaria de consultar *Linha Infantil & Fraldas*:"
+        },
+        {
+          id: "vitaminas",
+          tag: "BEM-ESTAR",
+          title: "Vitaminas & Suplementos",
+          desc: "Polivitamínicos, Vitamina C, Vitamina D, minerais e suplementos para imunidade e energia.",
+          presetText: "Gostaria de ver opções de vitaminas, minerais ou suplementos.",
+          whatsappIntro: "Olá, *DANIFARMA Parque Pinheiros*! Gostaria de opções de *Vitaminas & Suplementos*:"
+        },
+        {
+          id: "primeiros-socorros",
+          tag: "CONVENIÊNCIA",
+          title: "Primeiros Socorros & Curativos",
+          desc: "Curativos, termômetros, medidores, antissépticos e itens essenciais de cuidado diário.",
+          presetText: "Preciso de itens de primeiros socorros, curativos ou antissépticos.",
+          whatsappIntro: "Olá, *DANIFARMA Parque Pinheiros*! Preciso de itens de *Primeiros Socorros & Curativos*:"
+        }
+      ]
+    };
+
+    // Estado atual do atendimento
+    let selectedMode = "Entrega Delivery";
+    let selectedService = null;
+
+    const modeButtons = document.querySelectorAll(".mode-pill");
+    const orderItemsInput = document.getElementById("order-items");
+    const liveServiceBadge = document.getElementById("live-service-badge");
+    const liveSummaryText = document.getElementById("live-summary-text");
+    const marqueeTrack = document.getElementById("marquee-track");
+    const categoriesGrid = document.getElementById("categories-grid");
+
+    // Atualiza o Resumo ao Vivo no Card Principal
+    function updateLiveSummary() {
+      const serviceTitle = selectedService ? selectedService.title : "Atendimento Geral";
+      const itemsText = orderItemsInput.value.trim();
+
+      liveServiceBadge.textContent = serviceTitle;
+
+      const parts = [`Modalidade: <strong>${selectedMode}</strong>`];
+      if (itemsText) {
+        const preview = itemsText.length > 68 ? itemsText.slice(0, 68) + "..." : itemsText;
+        parts.push(`Pedido: <em>"${preview}"</em>`);
+      }
+
+      liveSummaryText.innerHTML = parts.join(" • ");
+    }
+
+    // Seleciona um serviço (via Marquee ou Card) e atualiza formulário + resumo ao vivo
+    function selectService(cat, shouldScroll = true) {
+      selectedService = cat;
+      orderItemsInput.value = cat.presetText;
+
+      // Destaca o card correspondente
+      document.querySelectorAll(".service-card").forEach((el) => {
+        el.classList.toggle("service-card-active", el.dataset.serviceId === cat.id);
+      });
+
+      updateLiveSummary();
+
+      if (shouldScroll) {
+        document.getElementById("balcao-pedido").scrollIntoView({ behavior: "smooth" });
+        setTimeout(() => orderItemsInput.focus(), 350);
+      }
+    }
+
+    // Alternar modalidade (Delivery vs Retirada na Loja)
+    modeButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        modeButtons.forEach((b) => b.classList.remove("mode-active"));
+        btn.classList.add("mode-active");
+        selectedMode = btn.getAttribute("data-mode");
+        updateLiveSummary();
+      });
+    });
+
+    orderItemsInput.addEventListener("input", updateLiveSummary);
+
+    // Renderizar Marquee Infinito (duas cópias para rolagem contínua sem cortes, sem bordas externas)
+    function renderMarquee() {
+      const items = [...DANIFARMA_CONFIG.categories, ...DANIFARMA_CONFIG.categories];
+      items.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "border-0 bg-transparent text-white hover:bg-white/15 rounded-full px-5 py-2 mx-1.5 flex items-center gap-2.5 font-display font-bold text-sm uppercase tracking-wider whitespace-nowrap transition cursor-pointer";
+        btn.innerHTML = `
+          <span class="w-2 h-2 rounded-full bg-white/80 shrink-0"></span>
+          <span>${cat.title}</span>
+        `;
+        btn.addEventListener("click", () => selectService(cat, true));
+        marqueeTrack.appendChild(btn);
+      });
+    }
+
+    // Renderizar Cards de Departamentos / Serviços
+    function renderCategories() {
+      DANIFARMA_CONFIG.categories.forEach((cat) => {
+        const card = document.createElement("article");
+        card.dataset.serviceId = cat.id;
+        card.className = "service-card bg-brandSurface rounded-[24px] border border-brandBorder hover:border-brandPrimary/60 p-6 flex flex-col justify-between pro-card-sm";
+        card.innerHTML = `
+          <div>
+            <span class="inline-block font-mono text-xs font-bold uppercase tracking-wider bg-brandSoft text-brandPrimary px-3 py-1 rounded-full mb-3">
+              ${cat.tag}
+            </span>
+            <h3 class="font-display font-bold text-lg sm:text-xl text-brandInk leading-snug">
+              ${cat.title}
+            </h3>
+            <p class="text-sm sm:text-base text-brandMuted mt-2 leading-relaxed">
+              ${cat.desc}
+            </p>
+          </div>
+
+          <div class="pt-5 mt-5 border-t border-brandBorder">
+            <button
+              type="button"
+              class="select-cat-btn w-full rounded-full bg-brandSoft hover:bg-brandPrimary text-brandPrimary hover:text-white font-display font-bold text-xs sm:text-sm uppercase tracking-wider py-3 px-4 flex items-center justify-center gap-2 transition cursor-pointer"
+            >
+              <span>Selecionar este serviço</span>
+              <span aria-hidden="true">↑</span>
+            </button>
+          </div>
+        `;
+
+        card.querySelector(".select-cat-btn").addEventListener("click", () => selectService(cat, true));
+        categoriesGrid.appendChild(card);
+      });
+    }
+
+    renderMarquee();
+    renderCategories();
+    updateLiveSummary();
+
+    // Envio do Pedido Formatado para o WhatsApp (usando a mensagem personalizada do serviço selecionado)
+    document.getElementById("btn-send-order").addEventListener("click", () => {
+      const itemsText = orderItemsInput.value.trim();
+
+      const introLine = selectedService
+        ? selectedService.whatsappIntro
+        : `Olá, *${DANIFARMA_CONFIG.storeName}*! Vim pelo site e gostaria de atendimento:`;
+
+      const lines = [
+        introLine,
+        `--------------------------------`,
+        selectedService ? `*Serviço:* ${selectedService.title}` : null,
+        `*Modalidade:* ${selectedMode}`,
+        itemsText ? `*Solicitação:* ${itemsText}` : `*Solicitação:* (Vou informar os itens desejados)`,
+        `--------------------------------`,
+        `Aguardo confirmação!`
+      ].filter(Boolean);
+
+      const url = `https://wa.me/${DANIFARMA_CONFIG.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+  </script>
+</body>
+</html>
