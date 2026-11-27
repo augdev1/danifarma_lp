@@ -1,10 +1,3 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "cleanUrls": true,
-  "rewrites": [
-    {
-      "source": "/",
-      "destination": "/danifarma_parque_pinheiros_medicamentos_e_perfumaria.html"
-    }
-  ]
+  "$schema": "https://openapi.vercel.sh/vercel.json"
 }
